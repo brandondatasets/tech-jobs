@@ -31,16 +31,19 @@
   const categoryFilter = document.getElementById("category-filter");
   const sortSelect = document.getElementById("sort-select");
   const tracksGrid = document.getElementById("tracks-grid");
-  const viewCardsContainer = document.getElementById("view-cards-container");
-  const viewTableContainer = document.getElementById("view-table-container");
+
+  const tabCards = document.getElementById("tab-cards");
+  const tabTable = document.getElementById("tab-table");
+  const panelCards = document.getElementById("panel-cards");
+  const panelTable = document.getElementById("panel-table");
+
   const jobsGrid = document.getElementById("jobs-grid");
   const jobsTableBody = document.getElementById("jobs-table-body");
   const resultsCount = document.getElementById("results-count");
   const resetBtn = document.getElementById("reset-btn");
   const exportFilteredBtn = document.getElementById("export-filtered-btn");
   const copyJsonBtn = document.getElementById("copy-json-btn");
-  const viewCardsBtn = document.getElementById("view-cards-btn");
-  const viewTableBtn = document.getElementById("view-table-btn");
+
   const modal = document.getElementById("role-modal");
   const modalClose = document.getElementById("modal-close");
   const modalCopyLink = document.getElementById("modal-copy-link");
@@ -54,10 +57,10 @@
 
   function showToast(message) {
     toastEl.textContent = message;
-    toastEl.hidden = false;
+    toastEl.style.display = "block";
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
-      toastEl.hidden = true;
+      toastEl.style.display = "none";
     }, 2600);
   }
 
@@ -99,23 +102,24 @@
     tracksGrid.innerHTML = "";
     Object.keys(counts).forEach((trackName) => {
       const meta = TRACK_META[trackName] || { levels: "L4+", summary: "" };
+      const isSelected = trackFilter.value === trackName;
       const tile = document.createElement("button");
       tile.type = "button";
-      tile.className = "track-tile" + (trackFilter.value === trackName ? " active" : "");
-      tile.setAttribute("aria-pressed", trackFilter.value === trackName ? "true" : "false");
+      tile.className = "track-tile" + (isSelected ? " active" : "");
+      tile.setAttribute("aria-pressed", String(isSelected));
       tile.innerHTML = `
         <div>
           <div class="track-tile-top">
             <span class="track-levels">${meta.levels}</span>
             <span class="track-count">${counts[trackName]} ${counts[trackName] === 1 ? "role" : "roles"}</span>
           </div>
-          <h3 style="margin-top: 0.6rem;">${trackName}</h3>
+          <h3>${trackName}</h3>
         </div>
         <p>${meta.summary}</p>
       `;
 
       tile.addEventListener("click", () => {
-        trackFilter.value = trackFilter.value === trackName ? "all" : trackName;
+        trackFilter.value = isSelected ? "all" : trackName;
         renderAll();
       });
 
@@ -137,34 +141,39 @@
     window.history.replaceState(null, "", newUrl);
   }
 
+  function switchView(mode, shouldSync = true) {
+    viewMode = mode === "table" ? "table" : "cards";
+    const isCards = viewMode === "cards";
+
+    tabCards.classList.toggle("is-active", isCards);
+    tabCards.setAttribute("aria-selected", String(isCards));
+
+    tabTable.classList.toggle("is-active", !isCards);
+    tabTable.setAttribute("aria-selected", String(!isCards));
+
+    panelCards.style.display = isCards ? "block" : "none";
+    panelTable.style.display = isCards ? "none" : "block";
+
+    if (shouldSync) syncUrlState();
+  }
+
   function restoreUrlState() {
     const params = new URLSearchParams(window.location.search);
     if (params.has("q")) searchInput.value = params.get("q");
     if (params.has("track")) trackFilter.value = params.get("track");
     if (params.has("category")) categoryFilter.value = params.get("category");
     if (params.has("sort")) sortSelect.value = params.get("sort");
+
     if (params.get("view") === "table") {
-      setViewMode("table", false);
+      switchView("table", false);
+    } else {
+      switchView("cards", false);
     }
+
     if (params.has("role")) {
       const target = allJobs.find((j) => j.id === params.get("role"));
       if (target) openRoleModal(target);
     }
-  }
-
-  function setViewMode(mode, shouldSync = true) {
-    viewMode = mode;
-    const isCards = mode === "cards";
-
-    viewCardsBtn.classList.toggle("active", isCards);
-    viewCardsBtn.setAttribute("aria-pressed", String(isCards));
-    viewTableBtn.classList.toggle("active", !isCards);
-    viewTableBtn.setAttribute("aria-pressed", String(!isCards));
-
-    viewCardsContainer.hidden = !isCards;
-    viewTableContainer.hidden = isCards;
-
-    if (shouldSync) syncUrlState();
   }
 
   function openRoleModal(job) {
@@ -174,21 +183,21 @@
     document.getElementById("modal-badges").innerHTML = `
       <span class="badge badge-track">${job.track}</span>
       <span class="badge">${job.category}</span>
-      <span class="badge">${job.level}</span>
+      <span class="badge mono">${job.level}</span>
     `;
 
     document.getElementById("modal-comp-grid").innerHTML = `
       <div class="modal-stat">
-        <span class="comp-label">Base Salary (USD)</span>
-        <span class="comp-value">${formatCurrency(job.salary_usd.min)} – ${formatCurrency(job.salary_usd.max)}</span>
+        <span class="comp-k">Base Salary (USD)</span>
+        <span class="comp-v">${formatCurrency(job.salary_usd.min)} – ${formatCurrency(job.salary_usd.max)}</span>
       </div>
       <div class="modal-stat">
-        <span class="comp-label">Est. Total Comp (USD)</span>
-        <span class="comp-value comp-value-tc">$${job.salary_usd.total_comp_estimate}</span>
+        <span class="comp-k">Est. Total Comp (USD)</span>
+        <span class="comp-v comp-v-tc">$${job.salary_usd.total_comp_estimate}</span>
       </div>
       <div class="modal-stat">
-        <span class="comp-label">Typical Experience</span>
-        <span class="comp-value">${job.experience_years}</span>
+        <span class="comp-k">Experience Benchmark</span>
+        <span class="comp-v">${job.experience_years}</span>
       </div>
     `;
 
@@ -196,12 +205,11 @@
     document.getElementById("modal-responsibilities").innerHTML =
       job.responsibilities.map((item) => `<li>${item}</li>`).join("");
     document.getElementById("modal-skills").innerHTML =
-      job.skills.map((skill) => `<span class="skill-tag">${skill}</span>`).join("");
+      job.skills.map((skill) => `<span class="skill-chip">${skill}</span>`).join("");
     document.getElementById("modal-interview").innerHTML =
       job.interview_focus.map((item) => `<li>${item}</li>`).join("");
 
     document.getElementById("modal-education").textContent = job.education;
-    document.getElementById("modal-experience").textContent = job.experience_years;
     document.getElementById("modal-id").textContent = job.id;
 
     syncUrlState();
@@ -225,7 +233,7 @@
 
   function renderCards(list) {
     if (list.length === 0) {
-      jobsGrid.innerHTML = `<div class="empty-state">No roles match the current filters. Try clearing your search or selecting another career track.</div>`;
+      jobsGrid.innerHTML = `<div class="empty-state">No roles match the active filters. Try clearing your search or selecting another career track.</div>`;
       return;
     }
 
@@ -244,32 +252,32 @@
         <div>
           <div class="card-badges">
             <span class="badge badge-track">${job.track}</span>
-            <span class="badge">${job.level}</span>
+            <span class="badge mono">${job.level}</span>
           </div>
           <h3>${job.title}</h3>
           <p class="job-desc">${job.description}</p>
         </div>
 
         <div>
-          <div class="comp-box">
+          <div class="comp-strip">
             <div>
-              <span class="comp-label">Base Salary (USD)</span>
-              <span class="comp-value">${formatCurrency(job.salary_usd.min)} – ${formatCurrency(job.salary_usd.max)}</span>
+              <span class="comp-k">Base Salary</span>
+              <span class="comp-v">${formatCurrency(job.salary_usd.min)} – ${formatCurrency(job.salary_usd.max)}</span>
             </div>
             <div>
-              <span class="comp-label">Est. Total Comp</span>
-              <span class="comp-value comp-value-tc">$${job.salary_usd.total_comp_estimate}</span>
+              <span class="comp-k">Est. Total Comp</span>
+              <span class="comp-v comp-v-tc">$${job.salary_usd.total_comp_estimate}</span>
             </div>
           </div>
 
-          <div class="tag-list" style="margin-top: 0.8rem;">
-            ${visibleSkills.map((s) => `<span class="skill-tag">${s}</span>`).join("")}
-            ${extraCount > 0 ? `<span class="skill-tag">+${extraCount}</span>` : ""}
+          <div class="skill-cluster" style="margin-top: 0.85rem;">
+            ${visibleSkills.map((s) => `<span class="skill-chip">${s}</span>`).join("")}
+            ${extraCount > 0 ? `<span class="skill-chip">+${extraCount}</span>` : ""}
           </div>
 
-          <div class="card-footer" style="margin-top: 0.9rem;">
+          <div class="card-bottom" style="margin-top: 0.9rem;">
             <span>${job.category}</span>
-            <span class="view-details">Details &rarr;</span>
+            <span class="inspect-cta">Inspect Role &rarr;</span>
           </div>
         </div>
       `;
@@ -288,7 +296,7 @@
 
   function renderTable(list) {
     if (list.length === 0) {
-      jobsTableBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 2.25rem; color: var(--ink-muted);">No roles match the current filters.</td></tr>`;
+      jobsTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 2.5rem; color: var(--ink-muted);">No roles match the active filters.</td></tr>`;
       return;
     }
 
@@ -296,13 +304,15 @@
     list.forEach((job) => {
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td><strong>${job.title}</strong><br><span style="font-size:0.78rem; color:var(--ink-muted);">${job.category}</span></td>
+        <td>
+          <span class="table-role-title">${job.title}</span>
+          <span class="table-role-cat">${job.category}</span>
+        </td>
         <td><span class="badge badge-track">${job.track}</span></td>
-        <td class="mono" style="font-size:0.8rem;">${job.level}</td>
-        <td class="mono" style="font-size:0.82rem;"><strong>${formatCurrency(job.salary_usd.min)} – ${formatCurrency(job.salary_usd.max)}</strong></td>
-        <td class="mono comp-value-tc" style="font-size:0.82rem; font-weight:600;">$${job.salary_usd.total_comp_estimate}</td>
-        <td style="font-size:0.82rem; color:var(--ink-secondary);">${job.skills.slice(0, 3).join(", ")}</td>
-        <td><span class="view-details">Inspect &rarr;</span></td>
+        <td class="mono" style="font-size: 0.8rem;">${job.level}</td>
+        <td class="mono" style="font-size: 0.82rem;"><strong>${formatCurrency(job.salary_usd.min)} – ${formatCurrency(job.salary_usd.max)}</strong></td>
+        <td><span class="tc-pill">$${job.salary_usd.total_comp_estimate}</span></td>
+        <td style="font-size: 0.81rem; color: var(--ink-secondary);">${job.skills.slice(0, 3).join(", ")}</td>
       `;
       tr.addEventListener("click", () => openRoleModal(job));
       jobsTableBody.appendChild(tr);
@@ -350,7 +360,7 @@
 
     const hasFilters =
       q !== "" || selectedTrack !== "all" || selectedCategory !== "all" || sortMode !== "default";
-    resetBtn.hidden = !hasFilters;
+    resetBtn.style.display = hasFilters ? "inline-flex" : "none";
     resultsCount.textContent = `Showing ${filtered.length} of ${allJobs.length} roles`;
 
     renderTracksMatrix(allJobs);
@@ -367,6 +377,16 @@
     renderAll();
   }
 
+  // Bind View Tabs directly
+  tabCards.addEventListener("click", function () {
+    switchView("cards", true);
+  });
+
+  tabTable.addEventListener("click", function () {
+    switchView("table", true);
+  });
+
+  // Modal & Clipboard Events
   modalClose.addEventListener("click", closeRoleModal);
   modal.addEventListener("click", (e) => {
     if (e.target === modal) closeRoleModal();
@@ -398,9 +418,6 @@
     URL.revokeObjectURL(url);
   });
 
-  viewCardsBtn.addEventListener("click", () => setViewMode("cards"));
-  viewTableBtn.addEventListener("click", () => setViewMode("table"));
-
   searchInput.addEventListener("input", renderAll);
   trackFilter.addEventListener("change", renderAll);
   categoryFilter.addEventListener("change", renderAll);
@@ -424,7 +441,7 @@
     })
     .catch((err) => {
       resultsCount.textContent = "Dataset load error";
-      jobsGrid.innerHTML = `<div class="empty-state">Unable to fetch <code>data/jobs.json</code>. If previewing locally via <code>file://</code>, serve <code>docs/</code> over HTTP (e.g., <code>python3 -m http.server</code>).</div>`;
+      jobsGrid.innerHTML = `<div class="empty-state">Unable to fetch <code>data/jobs.json</code>. Serve <code>docs/</code> over HTTP (for example, <code>python3 -m http.server</code>) to preview locally.</div>`;
       console.error(err);
     });
 })();
