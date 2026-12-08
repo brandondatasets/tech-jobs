@@ -1,0 +1,700 @@
+[
+  {
+    "id": "software-engineer-backend",
+    "title": "Software Engineer, Backend",
+    "category": "Software Engineering",
+    "track": "Individual Contributor (IC)",
+    "level": "Mid to Senior (L4-L5)",
+    "salary_usd": {
+      "min": 165000,
+      "max": 265000,
+      "total_comp_estimate": "220000 - 420000"
+    },
+    "education": "Bachelor's degree in Computer Science, Software Engineering, or equivalent practical experience",
+    "experience_years": "3-7+ years",
+    "description": "Design, build, and maintain scalable, low-latency distributed backend services and APIs powering core consumer and enterprise products.",
+    "responsibilities": [
+      "Architect and implement high-throughput microservices and distributed data storage pipelines.",
+      "Optimize system performance, reliability, fault tolerance, and observability at scale.",
+      "Collaborate with product managers, frontend engineers, and infrastructure teams on API contracts.",
+      "Conduct code reviews, write comprehensive unit/integration tests, and participate in on-call rotations."
+    ],
+    "skills": [
+      "Go",
+      "Java",
+      "C++",
+      "Python",
+      "Distributed Systems",
+      "gRPC",
+      "REST",
+      "PostgreSQL",
+      "NoSQL",
+      "Kubernetes",
+      "Kafka"
+    ],
+    "interview_focus": [
+      "Data Structures & Algorithms",
+      "System Design",
+      "Concurrency & Databases"
+    ]
+  },
+  {
+    "id": "software-engineer-frontend",
+    "title": "Software Engineer, Frontend",
+    "category": "Software Engineering",
+    "track": "Individual Contributor (IC)",
+    "level": "Mid to Senior (L4-L5)",
+    "salary_usd": {
+      "min": 155000,
+      "max": 250000,
+      "total_comp_estimate": "205000 - 390000"
+    },
+    "education": "Bachelor's degree in Computer Science, Human-Computer Interaction, or equivalent practical experience",
+    "experience_years": "3-7+ years",
+    "description": "Build responsive, accessible, and high-performance web applications and UI component systems used by millions of daily active users.",
+    "responsibilities": [
+      "Develop modular, maintainable frontend architectures using modern JavaScript/TypeScript frameworks.",
+      "Optimize Core Web Vitals, bundle sizes, rendering performance, and client-side state management.",
+      "Partner closely with UX designers to translate design systems into accessible (WCAG) interfaces.",
+      "Build automated end-to-end and visual regression testing suites."
+    ],
+    "skills": [
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "React",
+      "Next.js",
+      "HTML5",
+      "CSS3",
+      "GraphQL",
+      "Web Performance",
+      "Accessibility (a11y)",
+      "Playwright"
+    ],
+    "interview_focus": [
+      "DOM & JS Internals",
+      "UI Component Architecture",
+      "Algorithms & State Management"
+    ]
+  },
+  {
+    "id": "mobile-engineer-ios-android",
+    "title": "Mobile Software Engineer (iOS / Android)",
+    "category": "Software Engineering",
+    "track": "Individual Contributor (IC)",
+    "level": "Mid to Senior (L4-L5)",
+    "salary_usd": {
+      "min": 160000,
+      "max": 255000,
+      "total_comp_estimate": "210000 - 395000"
+    },
+    "education": "Bachelor's degree in Computer Science or equivalent mobile engineering experience",
+    "experience_years": "3-7+ years",
+    "description": "Build flagship native mobile applications with smooth 120fps interfaces, offline-first synchronization, and low battery overhead.",
+    "responsibilities": [
+      "Architect modular mobile features using Swift/SwiftUI (iOS) or Kotlin/Jetpack Compose (Android).",
+      "Optimize app startup time, memory footprint, background sync, and network resilience.",
+      "Implement robust telemetry, crash reporting, and staged feature rollouts.",
+      "Collaborate with backend and design teams on mobile-first APIs and native platform conventions."
+    ],
+    "skills": [
+      "Swift",
+      "SwiftUI",
+      "Kotlin",
+      "Jetpack Compose",
+      "Mobile Architecture (MVVM/MVI)",
+      "SQLite / CoreData",
+      "Performance Profiling"
+    ],
+    "interview_focus": [
+      "Mobile Platform Internals",
+      "Coding & Algorithms",
+      "Mobile System Design"
+    ]
+  },
+  {
+    "id": "staff-software-engineer",
+    "title": "Staff Software Engineer",
+    "category": "Software Engineering",
+    "track": "Staff / Principal IC",
+    "level": "Staff (L6)",
+    "salary_usd": {
+      "min": 230000,
+      "max": 330000,
+      "total_comp_estimate": "380000 - 650000"
+    },
+    "education": "Bachelor's or Master's degree in Computer Science or equivalent deep technical leadership experience",
+    "experience_years": "8-14+ years",
+    "description": "Provide technical direction across multiple teams, solve ambiguous company-wide architectural bottlenecks, and set long-term engineering standards.",
+    "responsibilities": [
+      "Author multi-quarter technical strategies, RFCs, and system architectures spanning 3\u20138 engineering teams.",
+      "Identify and resolve systemic reliability, latency, or developer velocity bottlenecks.",
+      "Unblock critical-path projects through hands-on prototyping, code reviews, and architectural governance.",
+      "Mentor senior engineers and serve as a technical force multiplier for Engineering Directors and PMs."
+    ],
+    "skills": [
+      "Multi-Team System Architecture",
+      "Distributed Systems",
+      "Technical Strategy & RFCs",
+      "Performance Engineering",
+      "Cross-Org Alignment",
+      "Mentorship"
+    ],
+    "interview_focus": [
+      "Large-Scale Architecture & Trade-offs",
+      "Technical Leadership & Influence",
+      "Ambiguous Problem Solving"
+    ]
+  },
+  {
+    "id": "principal-software-engineer",
+    "title": "Principal Software Engineer",
+    "category": "Software Engineering",
+    "track": "Staff / Principal IC",
+    "level": "Principal / Senior Staff (L7-L8)",
+    "salary_usd": {
+      "min": 270000,
+      "max": 400000,
+      "total_comp_estimate": "550000 - 1100000+"
+    },
+    "education": "Bachelor's, Master's, or PhD in Computer Science or industry-recognized technical track record",
+    "experience_years": "12-20+ years",
+    "description": "Define multi-year, organization-wide technical vision for core platforms, flagship products, or next-generation computing infrastructure.",
+    "responsibilities": [
+      "Architect foundational systems and technical roadmaps across entire product areas or business units.",
+      "Advise VP and C-level leadership on build-vs-buy decisions, emerging technologies, and technical risk.",
+      "Drive company-wide engineering culture, reliability bars, and industry standards participation.",
+      "Sponsor and guide Staff engineers across dozens of interconnected engineering teams."
+    ],
+    "skills": [
+      "Enterprise & Planet-Scale Architecture",
+      "Multi-Year Technical Vision",
+      "Executive Advisory",
+      "Distributed Storage & Compute",
+      "Organizational Leverage"
+    ],
+    "interview_focus": [
+      "Org-Wide Technical Vision",
+      "Executive Influence & Strategy",
+      "Deep Architectural Mastery"
+    ]
+  },
+  {
+    "id": "engineering-manager",
+    "title": "Engineering Manager (EM)",
+    "category": "Engineering Management",
+    "track": "People & Org Leadership",
+    "level": "Manager (M1 / L5-L6)",
+    "salary_usd": {
+      "min": 210000,
+      "max": 310000,
+      "total_comp_estimate": "330000 - 580000"
+    },
+    "education": "Bachelor's degree in Computer Science or related technical field with prior senior IC experience",
+    "experience_years": "6-12+ years (incl. 2+ years management)",
+    "description": "Lead, coach, and grow a team of 6\u201312 software engineers while owning delivery execution, technical health, and team culture.",
+    "responsibilities": [
+      "Conduct regular 1:1s, career development planning, performance evaluations, and hiring/recruiting.",
+      "Partner with Product Management and Tech Leads to scope quarterly roadmaps and balance feature work vs. tech debt.",
+      "Maintain high engineering operational rigor, incident response standards, and sustainable on-call health.",
+      "Foster psychological safety, inclusion, and clear communication across stakeholders."
+    ],
+    "skills": [
+      "People Management & Coaching",
+      "Hiring & Talent Calibration",
+      "Agile Execution & Delivery",
+      "Technical Architecture Literacy",
+      "Stakeholder Management"
+    ],
+    "interview_focus": [
+      "People Leadership & Conflict Resolution",
+      "Project Delivery & Execution",
+      "System Design & Technical Judgment"
+    ]
+  },
+  {
+    "id": "senior-engineering-manager-director",
+    "title": "Director of Engineering / Senior Engineering Manager",
+    "category": "Engineering Management",
+    "track": "People & Org Leadership",
+    "level": "Senior Manager / Director (M2-D1 / L7-L8)",
+    "salary_usd": {
+      "min": 260000,
+      "max": 380000,
+      "total_comp_estimate": "500000 - 950000+"
+    },
+    "education": "Bachelor's or Master's degree in Computer Science, Engineering, or equivalent executive leadership background",
+    "experience_years": "12-18+ years (incl. 5+ years managing managers)",
+    "description": "Manage multiple engineering teams and Engineering Managers (30\u2013100+ engineers), owning organizational strategy, headcount planning, and multi-quarter business outcomes.",
+    "responsibilities": [
+      "Develop and coach Engineering Managers and Staff ICs across a multi-team organization.",
+      "Own annual headcount budgeting, organizational design, and cross-functional portfolio prioritization.",
+      "Drive operational excellence, security compliance, and reliability across multiple production services.",
+      "Partner with Product, Design, and Executive leadership to align engineering investments with company revenue/growth goals."
+    ],
+    "skills": [
+      "Org Design & Scaling",
+      "Manager-of-Managers Coaching",
+      "Portfolio & Budget Management",
+      "Executive Communication",
+      "Technical Strategy"
+    ],
+    "interview_focus": [
+      "Organizational Scaling & Strategy",
+      "Managing Managers",
+      "Cross-Org Executive Alignment"
+    ]
+  },
+  {
+    "id": "solutions-architect",
+    "title": "Enterprise Solutions Architect (Cloud / AI)",
+    "category": "Solutions Architecture & Field Engineering",
+    "track": "Customer & Field Engineering",
+    "level": "Senior to Principal (L5-L6)",
+    "salary_usd": {
+      "min": 175000,
+      "max": 265000,
+      "total_comp_estimate": "240000 - 420000"
+    },
+    "education": "Bachelor's degree in Computer Science, Information Systems, or equivalent cloud/enterprise architecture experience",
+    "experience_years": "5-12+ years",
+    "description": "Partner with strategic enterprise customers to design production cloud, data, and AI architectures on top of company platforms.",
+    "responsibilities": [
+      "Lead architectural discovery workshops, security reviews, and proof-of-concept (PoC) implementations with enterprise CTOs/architects.",
+      "Design resilient, cost-optimized reference architectures covering networking, identity, data pipelines, and LLM deployment.",
+      "Translate recurring enterprise customer blockers into structured product feature requests for core engineering.",
+      "Author whitepapers, reference repositories, and industry compliance blueprints (HIPAA, SOC2, FedRAMP)."
+    ],
+    "skills": [
+      "Cloud Architecture (GCP/AWS/Azure)",
+      "Kubernetes & Microservices",
+      "Enterprise Networking & IAM",
+      "AI/ML Deployment Patterns",
+      "Executive Technical Communication"
+    ],
+    "interview_focus": [
+      "Enterprise Architecture Whiteboard",
+      "Customer Discovery & Objection Handling",
+      "Breadth of Cloud & Security Knowledge"
+    ]
+  },
+  {
+    "id": "forward-deployed-engineer",
+    "title": "Forward Deployed Software Engineer (FDE)",
+    "category": "Solutions Architecture & Field Engineering",
+    "track": "Customer & Field Engineering",
+    "level": "Mid to Senior (L4-L5)",
+    "salary_usd": {
+      "min": 170000,
+      "max": 260000,
+      "total_comp_estimate": "230000 - 410000"
+    },
+    "education": "Bachelor's degree in Computer Science or equivalent full-stack/data engineering experience",
+    "experience_years": "3-8+ years",
+    "description": "Embed directly with high-value customers to rapidly prototype, integrate, and ship custom production software and AI workflows.",
+    "responsibilities": [
+      "Build custom integrations, data connectors, and bespoke applications directly in customer environments.",
+      "Iterate rapidly under tight customer timelines while maintaining production security and reliability.",
+      "Extract reusable patterns from field deployments and upstream them into core platform SDKs.",
+      "Act as the primary technical bridge between customer operations teams and core R&D engineers."
+    ],
+    "skills": [
+      "Python",
+      "TypeScript",
+      "APIs & Data Integration",
+      "LLMs & RAG Pipelines",
+      "Rapid Prototyping",
+      "Docker / Kubernetes",
+      "Client Communication"
+    ],
+    "interview_focus": [
+      "End-to-End Rapid Prototyping",
+      "Coding & Debugging",
+      "Customer Empathy & Ambiguity Navigation"
+    ]
+  },
+  {
+    "id": "machine-learning-engineer",
+    "title": "Machine Learning Engineer",
+    "category": "AI & Machine Learning",
+    "track": "Individual Contributor (IC)",
+    "level": "Mid to Staff (L4-L6)",
+    "salary_usd": {
+      "min": 185000,
+      "max": 300000,
+      "total_comp_estimate": "260000 - 520000"
+    },
+    "education": "Master's or PhD in Computer Science, Machine Learning, Statistics, or related quantitative field (or BS with strong production ML track record)",
+    "experience_years": "3-8+ years",
+    "description": "Train, fine-tune, evaluate, and deploy large-scale machine learning and foundation models into latency-sensitive production environments.",
+    "responsibilities": [
+      "Design end-to-end ML pipelines covering feature engineering, distributed training, evaluation, and inference.",
+      "Optimize model latency, memory footprint, and GPU/TPU utilization via quantization and distillation.",
+      "Run rigorous offline evaluations and online A/B experiments to measure model impact.",
+      "Collaborate with research scientists to productionize novel architectures."
+    ],
+    "skills": [
+      "Python",
+      "PyTorch",
+      "JAX",
+      "TensorFlow",
+      "CUDA",
+      "Distributed Training",
+      "LLMs / Transformers",
+      "MLOps",
+      "Ray",
+      "SQL"
+    ],
+    "interview_focus": [
+      "ML System Design",
+      "Coding & Algorithms",
+      "ML Theory & Optimization"
+    ]
+  },
+  {
+    "id": "ai-research-scientist",
+    "title": "Research Scientist, AI / Deep Learning",
+    "category": "AI & Machine Learning",
+    "track": "Research & Applied Science",
+    "level": "Senior to Principal (L5-L7)",
+    "salary_usd": {
+      "min": 210000,
+      "max": 340000,
+      "total_comp_estimate": "320000 - 650000+"
+    },
+    "education": "PhD in Computer Science, Machine Learning, Mathematics, Physics, or related field with peer-reviewed publications (NeurIPS, ICML, ICLR)",
+    "experience_years": "2-10+ years",
+    "description": "Conduct fundamental and applied research to advance frontier capabilities in foundation models, reasoning, multimodal systems, and reinforcement learning.",
+    "responsibilities": [
+      "Formulate novel hypotheses, design large-scale pretraining/post-training experiments, and publish findings.",
+      "Develop new model architectures, alignment techniques (RLHF/RLAIF), and synthetic data pipelines.",
+      "Partner with engineering teams to transfer research breakthroughs into flagship products.",
+      "Mentor junior researchers and contribute to open-source research artifacts."
+    ],
+    "skills": [
+      "PyTorch",
+      "JAX",
+      "Reinforcement Learning",
+      "Pretraining & Scaling Laws",
+      "Linear Algebra",
+      "Probability & Statistics",
+      "Distributed GPU Clusters"
+    ],
+    "interview_focus": [
+      "Research Deep-Dive",
+      "ML Fundamentals & Math",
+      "Coding & Experimentation"
+    ]
+  },
+  {
+    "id": "site-reliability-engineer",
+    "title": "Site Reliability Engineer (SRE)",
+    "category": "Infrastructure & Operations",
+    "track": "Individual Contributor (IC)",
+    "level": "Mid to Senior (L4-L5)",
+    "salary_usd": {
+      "min": 165000,
+      "max": 260000,
+      "total_comp_estimate": "220000 - 410000"
+    },
+    "education": "Bachelor's degree in Computer Science, Systems Engineering, or equivalent experience",
+    "experience_years": "3-7+ years",
+    "description": "Ensure global availability, latency, capacity, and automated disaster recovery for mission-critical cloud infrastructure and services.",
+    "responsibilities": [
+      "Define and enforce Service Level Objectives (SLOs), error budgets, and automated alerting.",
+      "Eliminate manual operational toil through infrastructure-as-code and self-healing automation.",
+      "Lead incident response, root-cause analysis (blameless postmortems), and capacity planning.",
+      "Debug complex Linux kernel, networking, and distributed storage bottlenecks."
+    ],
+    "skills": [
+      "Linux Internals",
+      "Go",
+      "Python",
+      "Kubernetes",
+      "Terraform",
+      "BGP/TCP/IP Networking",
+      "Prometheus/OpenTelemetry",
+      "Distributed Storage"
+    ],
+    "interview_focus": [
+      "Systems & Linux Troubleshooting",
+      "Coding & Automation",
+      "Large-Scale Infrastructure Design"
+    ]
+  },
+  {
+    "id": "data-engineer",
+    "title": "Data Engineer",
+    "category": "Data & Analytics",
+    "track": "Individual Contributor (IC)",
+    "level": "Mid to Senior (L4-L5)",
+    "salary_usd": {
+      "min": 150000,
+      "max": 235000,
+      "total_comp_estimate": "195000 - 350000"
+    },
+    "education": "Bachelor's degree in Computer Science, Information Systems, Statistics, or related field",
+    "experience_years": "3-6+ years",
+    "description": "Architect reliable petabyte-scale batch and streaming data warehouses, lakehouses, and ETL/ELT pipelines powering analytics and ML.",
+    "responsibilities": [
+      "Design dimensional data models, partitioned Parquet/Iceberg tables, and streaming ingestion pipelines.",
+      "Enforce data quality, schema evolution, lineage, and privacy compliance (GDPR/CCPA).",
+      "Optimize query performance and compute/storage costs across distributed query engines.",
+      "Partner with data scientists and product analysts to expose clean, well-documented datasets."
+    ],
+    "skills": [
+      "SQL",
+      "Python",
+      "Apache Spark",
+      "Apache Kafka",
+      "Apache Airflow",
+      "Apache Iceberg / Parquet",
+      "dbt",
+      "BigQuery / Snowflake"
+    ],
+    "interview_focus": [
+      "Advanced SQL & Data Modeling",
+      "ETL Pipeline Design",
+      "Python / Spark Coding"
+    ]
+  },
+  {
+    "id": "data-scientist-product",
+    "title": "Data Scientist, Product Analytics",
+    "category": "Data & Analytics",
+    "track": "Individual Contributor (IC)",
+    "level": "Mid to Senior (L4-L5)",
+    "salary_usd": {
+      "min": 155000,
+      "max": 240000,
+      "total_comp_estimate": "200000 - 360000"
+    },
+    "education": "Master's or PhD (or BS with strong quantitative experience) in Statistics, Economics, Data Science, or Computer Science",
+    "experience_years": "3-6+ years",
+    "description": "Drive product strategy through causal inference, A/B experimentation, metric definition, and behavioral user modeling.",
+    "responsibilities": [
+      "Design, analyze, and interpret large-scale randomized controlled experiments (A/B and multivariate tests).",
+      "Apply causal inference methods (DiD, synthetic control, propensity scoring) when randomization is infeasible.",
+      "Define north-star product metrics, guardrail metrics, and retention/growth forecasting models.",
+      "Communicate actionable insights and trade-offs directly to product and engineering leadership."
+    ],
+    "skills": [
+      "SQL",
+      "Python",
+      "R",
+      "Experimental Design (A/B Testing)",
+      "Causal Inference",
+      "Statistical Modeling",
+      "Data Visualization"
+    ],
+    "interview_focus": [
+      "Product Sense & Metrics",
+      "Statistics & Experimentation",
+      "SQL & Data Manipulation"
+    ]
+  },
+  {
+    "id": "security-engineer",
+    "title": "Security Engineer (Application & Cloud Security)",
+    "category": "Security & Privacy",
+    "track": "Individual Contributor (IC)",
+    "level": "Mid to Senior (L4-L5)",
+    "salary_usd": {
+      "min": 170000,
+      "max": 265000,
+      "total_comp_estimate": "225000 - 415000"
+    },
+    "education": "Bachelor's degree in Computer Science, Cybersecurity, or equivalent practical experience",
+    "experience_years": "3-7+ years",
+    "description": "Protect user data, cloud infrastructure, and software supply chains through threat modeling, vulnerability research, and cryptographic controls.",
+    "responsibilities": [
+      "Conduct security architecture reviews, threat modeling, and penetration testing for new features.",
+      "Build automated static/dynamic analysis (SAST/DAST) and zero-trust identity/access controls.",
+      "Respond to security incidents, triage bug bounty reports, and harden container/cloud environments.",
+      "Develop secure-by-default libraries for authentication, encryption, and secrets management."
+    ],
+    "skills": [
+      "Application Security",
+      "Cryptography",
+      "Cloud Security (IAM/KMS)",
+      "Threat Modeling",
+      "Python / Go",
+      "OAuth2 / OIDC",
+      "Reverse Engineering"
+    ],
+    "interview_focus": [
+      "Security Architecture & Threat Modeling",
+      "Vulnerability Assessment",
+      "Coding & Systems"
+    ]
+  },
+  {
+    "id": "product-manager-technical",
+    "title": "Technical Product Manager (PM)",
+    "category": "Product & Program Management",
+    "track": "Product & Program Leadership",
+    "level": "Senior (L5-L6)",
+    "salary_usd": {
+      "min": 170000,
+      "max": 260000,
+      "total_comp_estimate": "230000 - 430000"
+    },
+    "education": "Bachelor's degree in Computer Science, Engineering, or Business; MBA or technical background preferred",
+    "experience_years": "4-8+ years",
+    "description": "Define product vision, roadmap, and measurable outcomes for technical platforms, developer tools, or AI-powered consumer products.",
+    "responsibilities": [
+      "Synthesize user research, market intelligence, and telemetry into prioritized product roadmaps.",
+      "Author clear Product Requirements Documents (PRDs) and align engineering, design, legal, and GTM teams.",
+      "Define launch criteria, success metrics, and post-launch iteration plans.",
+      "Navigate technical trade-offs, privacy requirements, and executive stakeholder reviews."
+    ],
+    "skills": [
+      "Product Strategy",
+      "Roadmapping",
+      "A/B Experimentation",
+      "SQL / Data Analysis",
+      "Technical Architecture Literacy",
+      "Stakeholder Alignment"
+    ],
+    "interview_focus": [
+      "Product Design & Sense",
+      "Execution & Metrics",
+      "Technical Acumen & Leadership"
+    ]
+  },
+  {
+    "id": "technical-program-manager",
+    "title": "Technical Program Manager (TPM)",
+    "category": "Product & Program Management",
+    "track": "Product & Program Leadership",
+    "level": "Senior (L5-L6)",
+    "salary_usd": {
+      "min": 160000,
+      "max": 245000,
+      "total_comp_estimate": "210000 - 380000"
+    },
+    "education": "Bachelor's degree in Computer Science, Engineering, or related technical discipline",
+    "experience_years": "5-9+ years",
+    "description": "Orchestrate complex, multi-quarter, cross-organizational engineering programs such as data center migrations, AI model launches, or platform re-architectures.",
+    "responsibilities": [
+      "Break down ambiguous, multi-team technical initiatives into milestones, dependencies, and critical paths.",
+      "Identify architectural bottlenecks, schedule risks, and resource gaps early and drive mitigation.",
+      "Establish engineering governance, release readiness checklists, and executive status reporting.",
+      "Facilitate technical design alignment across distributed engineering organizations."
+    ],
+    "skills": [
+      "Program Management",
+      "System Architecture",
+      "Risk & Dependency Management",
+      "Agile / Release Engineering",
+      "Cross-Functional Leadership"
+    ],
+    "interview_focus": [
+      "Program Sense & Execution",
+      "System Design & Architecture",
+      "Cross-Team Conflict Resolution"
+    ]
+  },
+  {
+    "id": "product-designer-ux",
+    "title": "Senior Product Designer (UX/UI)",
+    "category": "Design & User Research",
+    "track": "Individual Contributor (IC)",
+    "level": "Senior (L5)",
+    "salary_usd": {
+      "min": 155000,
+      "max": 235000,
+      "total_comp_estimate": "200000 - 350000"
+    },
+    "education": "Bachelor's or Master's degree in Human-Computer Interaction (HCI), Interaction Design, Graphic Design, or equivalent portfolio",
+    "experience_years": "4-8+ years",
+    "description": "Craft intuitive, cohesive user journeys, interactive prototypes, and scalable design systems across web and mobile surfaces.",
+    "responsibilities": [
+      "Lead end-to-end design from early concept exploration and wireframes to high-fidelity interactive prototypes.",
+      "Contribute to and evolve multi-platform design systems, tokens, and accessibility standards.",
+      "Partner with UX researchers to validate flows through usability testing and behavioral telemetry.",
+      "Work side-by-side with frontend/mobile engineers during implementation QA."
+    ],
+    "skills": [
+      "Figma",
+      "Interaction Design",
+      "Design Systems",
+      "Prototyping",
+      "Information Architecture",
+      "WCAG Accessibility",
+      "User Testing"
+    ],
+    "interview_focus": [
+      "Portfolio Review",
+      "Live App Critique",
+      "Whiteboard Design Challenge"
+    ]
+  },
+  {
+    "id": "developer-advocate",
+    "title": "Developer Advocate / Developer Relations Engineer",
+    "category": "Developer Relations & Ecosystem",
+    "track": "Customer & Field Engineering",
+    "level": "Mid to Senior (L4-L5)",
+    "salary_usd": {
+      "min": 150000,
+      "max": 230000,
+      "total_comp_estimate": "190000 - 340000"
+    },
+    "education": "Bachelor's degree in Computer Science or equivalent software engineering and technical communication track record",
+    "experience_years": "3-7+ years",
+    "description": "Bridge external developer communities and internal engineering teams through sample applications, technical documentation, talks, and SDK feedback.",
+    "responsibilities": [
+      "Build open-source starter repositories, reference architectures, and SDK code samples.",
+      "Author technical tutorials, migration guides, and release announcements.",
+      "Speak at developer conferences, host workshops, and gather structured developer friction feedback.",
+      "Partner with product engineering to improve API ergonomics and developer onboarding."
+    ],
+    "skills": [
+      "Full-Stack / SDK Development",
+      "Technical Writing",
+      "Public Speaking",
+      "Open Source Maintainer",
+      "APIs & Cloud Platforms"
+    ],
+    "interview_focus": [
+      "Live Technical Demo / Presentation",
+      "Coding & API Ergonomics",
+      "Developer Empathy & Community Strategy"
+    ]
+  },
+  {
+    "id": "hardware-asic-engineer",
+    "title": "Silicon / ASIC Design & Verification Engineer",
+    "category": "Hardware & Silicon Engineering",
+    "track": "Individual Contributor (IC)",
+    "level": "Senior (L5-L6)",
+    "salary_usd": {
+      "min": 180000,
+      "max": 280000,
+      "total_comp_estimate": "245000 - 460000"
+    },
+    "education": "Master's or PhD (or BS with extensive tape-out experience) in Electrical Engineering or Computer Engineering",
+    "experience_years": "4-10+ years",
+    "description": "Design and verify custom AI accelerators (TPUs/ASICs), high-speed interconnects, and power-efficient compute silicon.",
+    "responsibilities": [
+      "Write synthesizable RTL (SystemVerilog) for high-throughput compute blocks and memory subsystems.",
+      "Develop UVM verification testbenches, formal verification properties, and coverage closure plans.",
+      "Collaborate with physical design teams on timing closure, power, performance, and area (PPA).",
+      "Support post-silicon bring-up, validation, and workload characterization."
+    ],
+    "skills": [
+      "SystemVerilog",
+      "UVM",
+      "RTL Design",
+      "Computer Architecture",
+      "EDA Tools (Synopsys/Cadence)",
+      "Python / C++",
+      "Timing & Power Analysis"
+    ],
+    "interview_focus": [
+      "Digital Logic & Computer Architecture",
+      "RTL / UVM Coding",
+      "Silicon Bring-up & PPA Trade-offs"
+    ]
+  }
+]
