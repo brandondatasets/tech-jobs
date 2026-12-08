@@ -31,8 +31,9 @@
   const categoryFilter = document.getElementById("category-filter");
   const sortSelect = document.getElementById("sort-select");
   const tracksGrid = document.getElementById("tracks-grid");
+  const viewCardsContainer = document.getElementById("view-cards-container");
+  const viewTableContainer = document.getElementById("view-table-container");
   const jobsGrid = document.getElementById("jobs-grid");
-  const jobsTableWrapper = document.getElementById("jobs-table-wrapper");
   const jobsTableBody = document.getElementById("jobs-table-body");
   const resultsCount = document.getElementById("results-count");
   const resetBtn = document.getElementById("reset-btn");
@@ -85,7 +86,7 @@
 
     document.getElementById("stat-total-roles").textContent = String(jobs.length);
     document.getElementById("stat-base-range").textContent =
-      `$${Math.round(minBase / 1000)}k – $${Math.round(maxBase / 1000)}k`;
+      `$${Math.round(minBase / 1000)}k–$${Math.round(maxBase / 1000)}k`;
     document.getElementById("stat-median-base").textContent = formatCurrency(medianMax);
   }
 
@@ -108,7 +109,7 @@
             <span class="track-levels">${meta.levels}</span>
             <span class="track-count">${counts[trackName]} ${counts[trackName] === 1 ? "role" : "roles"}</span>
           </div>
-          <h3 style="margin-top: 0.55rem;">${trackName}</h3>
+          <h3 style="margin-top: 0.6rem;">${trackName}</h3>
         </div>
         <p>${meta.summary}</p>
       `;
@@ -154,13 +155,15 @@
   function setViewMode(mode, shouldSync = true) {
     viewMode = mode;
     const isCards = mode === "cards";
+
     viewCardsBtn.classList.toggle("active", isCards);
     viewCardsBtn.setAttribute("aria-pressed", String(isCards));
     viewTableBtn.classList.toggle("active", !isCards);
     viewTableBtn.setAttribute("aria-pressed", String(!isCards));
 
-    jobsGrid.hidden = !isCards;
-    jobsTableWrapper.hidden = isCards;
+    viewCardsContainer.hidden = !isCards;
+    viewTableContainer.hidden = isCards;
+
     if (shouldSync) syncUrlState();
   }
 
@@ -181,7 +184,7 @@
       </div>
       <div class="modal-stat">
         <span class="comp-label">Est. Total Comp (USD)</span>
-        <span class="comp-value">$${job.salary_usd.total_comp_estimate}</span>
+        <span class="comp-value comp-value-tc">$${job.salary_usd.total_comp_estimate}</span>
       </div>
       <div class="modal-stat">
         <span class="comp-label">Typical Experience</span>
@@ -255,16 +258,16 @@
             </div>
             <div>
               <span class="comp-label">Est. Total Comp</span>
-              <span class="comp-value">$${job.salary_usd.total_comp_estimate}</span>
+              <span class="comp-value comp-value-tc">$${job.salary_usd.total_comp_estimate}</span>
             </div>
           </div>
 
-          <div class="tag-list" style="margin-top: 0.75rem;">
+          <div class="tag-list" style="margin-top: 0.8rem;">
             ${visibleSkills.map((s) => `<span class="skill-tag">${s}</span>`).join("")}
             ${extraCount > 0 ? `<span class="skill-tag">+${extraCount}</span>` : ""}
           </div>
 
-          <div class="card-footer" style="margin-top: 0.85rem;">
+          <div class="card-footer" style="margin-top: 0.9rem;">
             <span>${job.category}</span>
             <span class="view-details">Details &rarr;</span>
           </div>
@@ -285,7 +288,7 @@
 
   function renderTable(list) {
     if (list.length === 0) {
-      jobsTableBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 2rem; color: var(--ink-muted);">No roles match the current filters.</td></tr>`;
+      jobsTableBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 2.25rem; color: var(--ink-muted);">No roles match the current filters.</td></tr>`;
       return;
     }
 
@@ -295,10 +298,10 @@
       tr.innerHTML = `
         <td><strong>${job.title}</strong><br><span style="font-size:0.78rem; color:var(--ink-muted);">${job.category}</span></td>
         <td><span class="badge badge-track">${job.track}</span></td>
-        <td>${job.level}</td>
-        <td><strong>${formatCurrency(job.salary_usd.min)} – ${formatCurrency(job.salary_usd.max)}</strong></td>
-        <td>$${job.salary_usd.total_comp_estimate}</td>
-        <td>${job.skills.slice(0, 3).join(", ")}</td>
+        <td class="mono" style="font-size:0.8rem;">${job.level}</td>
+        <td class="mono" style="font-size:0.82rem;"><strong>${formatCurrency(job.salary_usd.min)} – ${formatCurrency(job.salary_usd.max)}</strong></td>
+        <td class="mono comp-value-tc" style="font-size:0.82rem; font-weight:600;">$${job.salary_usd.total_comp_estimate}</td>
+        <td style="font-size:0.82rem; color:var(--ink-secondary);">${job.skills.slice(0, 3).join(", ")}</td>
         <td><span class="view-details">Inspect &rarr;</span></td>
       `;
       tr.addEventListener("click", () => openRoleModal(job));
@@ -364,7 +367,6 @@
     renderAll();
   }
 
-  // Event Listeners
   modalClose.addEventListener("click", closeRoleModal);
   modal.addEventListener("click", (e) => {
     if (e.target === modal) closeRoleModal();
